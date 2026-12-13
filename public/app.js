@@ -85,7 +85,9 @@
       var s = r(0, 0, 600, 400, "#5d442c") + r(60, 96, 480, 224, "#6b4a2f", 8);
       var pts = [[140, 170], [196, 214], [252, 156], [318, 206], [380, 160], [440, 210], [270, 250], [350, 262], [190, 262], [410, 128]];
       pts.forEach(function (q) {
-        s += c(q[0], q[1], 17, SILVER) + lin(q[0] - 8, q[1] - 3, q[0] + 8, q[1] - 3, SILVER2, 2) + lin(q[0], q[1] - 8, q[0], q[1] + 8, SILVER2, 2);
+        /* Dirhams carry lines of writing in rings, never a cross. */
+        s += c(q[0], q[1], 17, SILVER) + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="12" fill="none" stroke="' + SILVER2 + '" stroke-width="1.5"/>' +
+          '<path d="M' + (q[0] - 7) + ' ' + (q[1] - 2) + ' q2 -4 4 0 t4 0 t4 -2 M' + (q[0] - 5) + ' ' + (q[1] + 4) + ' q2 -3 4 0 t4 -1 h2" fill="none" stroke="' + SILVER2 + '" stroke-width="1.6" stroke-linecap="round"/>';
       });
       s += '<ellipse cx="470" cy="268" rx="40" ry="30" fill="none" stroke="' + SILVER + '" stroke-width="9"/>';
       s += '<ellipse cx="470" cy="268" rx="40" ry="30" fill="none" stroke="' + SILVER2 + '" stroke-width="2"/>';
@@ -144,7 +146,7 @@
       s += r(196, 236, 208, 22, SILVER2, 4) + lin(196, 247, 404, 247, "#7d868b", 2);
       /* glasögonskyddet: ringar runt ögonen och en kort list över näsan, som på Gjermundbuhjälmen */
       s += '<path d="M244 254 q0 34 30 34 q22 0 26 -24 q4 24 26 24 q30 0 30 -34 z" fill="' + SILVER2 + '"/>';
-      s += '<ellipse cx="272" cy="266" rx="17" ry="11" fill="#5b6266"/><ellipse cx="328" cy="266" rx="17" ry="11" fill="#5b6266"/>';
+      s += '<ellipse cx="272" cy="266" rx="17" ry="11" fill="#8d8474"/><ellipse cx="328" cy="266" rx="17" ry="11" fill="#8d8474"/>';
       s += r(294, 254, 12, 40, SILVER2, 4) + c(300, 214, 5, "#7d868b");
       var i;
       for (i = 0; i < 7; i++) s += c(216 + i * 28, 232, 4, "#7d868b");
@@ -173,7 +175,6 @@
       s += r(288, 238, 24, 66, GULD) + c(300, 244, 20, "#d9a52e");
       s += '<path d="M240 306 h120 q0 18 -60 18 q-60 0 -60 -18 z" fill="' + GULD + '"/>';
       s += '<ellipse cx="300" cy="306" rx="60" ry="12" fill="#f0cf74"/>';
-      s += '<ellipse cx="300" cy="96" rx="52" ry="10" fill="' + SILVER2 + '"/>';
       return s;
     },
     borg: function () {
